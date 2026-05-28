@@ -20,7 +20,7 @@ const story = {
     2: {
         text: "A wild animal appears!",
         options: [
-            { text: "Run away", next: 0 },
+            { text: "Run away", next: 5 },
             { text: "Fight", next: 4 }
         ]
     },
@@ -35,8 +35,16 @@ const story = {
         options: [
             { text: "Restart", next: 0 }
         ]
+    },
+    5: {
+        text: "You ran away safely. You win!",
+        options: [
+            { text: "Restart", next: 0 }
+        ]
     }
 };
+
+
 
 // get elements
 const questionElement = document.getElementById("question");
