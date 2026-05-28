@@ -1,119 +1,74 @@
 // track current position in story
 let currentState = 0;
 
-// get question element from HTML
-const questionElement = document.getElementById("question");
+// story data (clean structure)
+const story = {
+    0: {
+        text: "You wake up in a dark forest. What do you do?",
+        options: [
+            { text: "Go left", next: 1 },
+            { text: "Go right", next: 2 }
+        ]
+    },
+    1: {
+        text: "You find a river. What do you do?",
+        options: [
+            { text: "Swim across", next: 3 },
+            { text: "Go back", next: 0 }
+        ]
+    },
+    2: {
+        text: "A wild animal appears!",
+        options: [
+            { text: "Run away", next: 0 },
+            { text: "Fight", next: 4 }
+        ]
+    },
+    3: {
+        text: "You crossed the river safely. You win!",
+        options: [
+            { text: "Restart", next: 0 }
+        ]
+    },
+    4: {
+        text: "You fought bravely but lost. Game over.",
+        options: [
+            { text: "Restart", next: 0 }
+        ]
+    }
+};
 
-// get answers container from HTML
+// get elements
+const questionElement = document.getElementById("question");
 const answersElement = document.getElementById("answers");
 
 /**
- * function to render question and buttons
+ * render question and options
  */
 function renderQuestion() {
 
-    // clear old answers
+    const current = story[currentState];
+
+    // update question
+    questionElement.textContent = current.text;
+
+    // clear old buttons
     answersElement.innerHTML = "";
 
-    // START STATE
-    if (currentState === 0) {
+    // loop through options (cleaner than if-else)
+    current.options.forEach(option => {
 
-        questionElement.textContent = "You wake up in a dark forest. What do you do?";
+        const button = document.createElement("button");
+        button.textContent = option.text;
 
-        const btn1 = document.createElement("button");
-        btn1.textContent = "Go left";
-        btn1.addEventListener("click", () => {
-            currentState = 1;
+        button.addEventListener("click", () => {
+            currentState = option.next;
             renderQuestion();
         });
 
-        const btn2 = document.createElement("button");
-        btn2.textContent = "Go right";
-        btn2.addEventListener("click", () => {
-            currentState = 2;
-            renderQuestion();
-        });
-
-        answersElement.appendChild(btn1);
-        answersElement.appendChild(btn2);
-    }
-
-    // LEFT PATH
-    else if (currentState === 1) {
-
-        questionElement.textContent = "You find a river. What do you do?";
-
-        const btn1 = document.createElement("button");
-        btn1.textContent = "Swim across";
-        btn1.addEventListener("click", () => {
-            currentState = 3;
-            renderQuestion();
-        });
-
-        const btn2 = document.createElement("button");
-        btn2.textContent = "Go back";
-        btn2.addEventListener("click", () => {
-            currentState = 0;
-            renderQuestion();
-        });
-
-        answersElement.appendChild(btn1);
-        answersElement.appendChild(btn2);
-    }
-
-    // RIGHT PATH
-    else if (currentState === 2) {
-
-        questionElement.textContent = "A wild animal appears!";
-
-        const btn1 = document.createElement("button");
-        btn1.textContent = "Run away";
-        btn1.addEventListener("click", () => {
-            currentState = 0;
-            renderQuestion();
-        });
-
-        const btn2 = document.createElement("button");
-        btn2.textContent = "Fight";
-        btn2.addEventListener("click", () => {
-            currentState = 4;
-            renderQuestion();
-        });
-
-        answersElement.appendChild(btn1);
-        answersElement.appendChild(btn2);
-    }
-
-    // WIN STATE
-    else if (currentState === 3) {
-
-        questionElement.textContent = "You crossed the river safely. You win!";
-
-        const btn = document.createElement("button");
-        btn.textContent = "Restart";
-        btn.addEventListener("click", () => {
-            currentState = 0;
-            renderQuestion();
-        });
-
-        answersElement.appendChild(btn);
-    }
-
-    // GAME OVER
-    else if (currentState === 4) {
-
-        questionElement.textContent = "You fought bravely but lost. Game over.";
-
-        const btn = document.createElement("button");
-        btn.textContent = "Restart";
-        btn.addEventListener("click", () => {
-            currentState = 0;
-            renderQuestion();
-        });
-
-        answersElement.appendChild(btn);
-    }
+        answersElement.appendChild(button);
+    });
 }
 
-// run first time
+// start game
 renderQuestion();
