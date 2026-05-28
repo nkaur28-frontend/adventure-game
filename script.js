@@ -71,6 +71,7 @@ function renderQuestion() {
 
         button.addEventListener("click", () => {
             currentState = option.next;
+            console.log("Current State:", currentState);
             renderQuestion();
         });
 
